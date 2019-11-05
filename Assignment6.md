@@ -15,32 +15,31 @@ Programming Assignment6
 
 **2. 과제 설명**
 * __Uniform distribution, Gaussian distribution__
- * Uniform distribution : 설정한 범위 내 랜덤한 난수를 발생시킴.
- * Gaussian distribution : 평균과 표준편차를 이용해서 난수를 발생시킴.
-
+  * Uniform distribution : 설정한 범위 내 랜덤한 난수를 발생시킴.
+  * Gaussian distribution : 평균과 표준편차를 이용해서 난수를 발생시킴.
 
 * __입력 형식__
- * ./Assignment6 을 통해 실행시킨다.
- * console에 특정 N값을 입력한다.
+  * ./Assignment6 을 통해 실행시킨다.
+  * console에 특정 N값을 입력한다.
 
 <img width="321" alt="스크린샷 2019-11-05 오후 4 20 33" src="https://user-images.githubusercontent.com/23691933/68186765-44022e80-ffe8-11e9-8c2b-f903eb60253f.png">
 
 * __출력 형식__
- * 파일에 랜덤 넘버를 출력한다.
- * gaussian.txt = gaussian distribution 함수를 통해 발생시킨 random number이다.
- * result.txt = uniform distribution 함수를 통해 발생시킨 random number이다.
+  * 파일에 랜덤 넘버를 출력한다.
+  * gaussian.txt = gaussian distribution 함수를 통해 발생시킨 random number이다.
+  * result.txt = uniform distribution 함수를 통해 발생시킨 random number이다.
 
 <img width="382" alt="스크린샷 2019-11-05 오후 4 20 30" src="https://user-images.githubusercontent.com/23691933/68186762-44022e80-ffe8-11e9-84c2-de1f16674fe7.png">
 
 * __주의 사항__
- * uniform distribution의 범위 = [-3,2]
- * gaussian distribution의 범위 = [-3s, 3s] = [-4.5, 4.5]
- * 주어진 구간을 100개로 분할한다.
+  * uniform distribution의 범위 = [-3,2]
+  * gaussian distribution의 범위 = [-3s, 3s] = [-4.5, 4.5]
+  * 주어진 구간을 100개로 분할한다.
  
 **3. 사용언어 / 환경**
 
 
-* {+ C/MAC +}
+**C/MAC**
 
 
 ---
