@@ -23,13 +23,14 @@ Programming Assignment7
   * ./homework7 을 통해 실행시킨다.
 
 <img width="452" alt="스크린샷 2019-11-11 오후 12 50 30" src="https://user-images.githubusercontent.com/23691933/68559875-f5d6aa80-0481-11ea-94b0-8ff682ac7b0c.png">
-<img width="271" alt="스크린샷 201
 
 * __출력 형식__
   * 콘솔에 출력.
 
+
 * __주의 사항__
   * eigenvalue들, 그리고 그에 대응하는 eigenvector들을 descending order로 출력.
+
 
 **3. 사용언어 / 환경**
 
