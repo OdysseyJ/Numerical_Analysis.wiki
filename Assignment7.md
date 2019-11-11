@@ -15,21 +15,18 @@ Programming Assignment7
 
 **2. 과제 설명**
 * __jacobi(), eigsrt()__
-  * jacobi() : Jacobi transformation을 이용해서 eigenvalue를 얻습니다..
-  * eigsrt() : jacobi()의 결과를 Sorting합니다..
+  * jacobi() : Jacobi transformation을 이용해서 eigenvalue를 얻습니다.
+  * eigsrt() : jacobi()의 결과를 Sorting합니다.
 
-* __입력 형식__
+* __실행__
+  * gcc -o homework7 homework7.c
   * ./homework7 을 통해 실행시킨다.
 
-<img width="154" alt="스크린샷 2019-11-11 오전 11 13 37" src="https://user-images.githubusercontent.com/23691933/68556167-6c6cab80-0474-11ea-803f-5198d6cef0a3.png">
-
+<img width="452" alt="스크린샷 2019-11-11 오후 12 50 30" src="https://user-images.githubusercontent.com/23691933/68559875-f5d6aa80-0481-11ea-94b0-8ff682ac7b0c.png">
+<img width="271" alt="스크린샷 201
 
 * __출력 형식__
-  * 파일에 랜덤 넘버를 출력한다.
-  * gaussian.txt = gaussian distribution 함수를 통해 발생시킨 random number이다.
-  * result.txt = uniform distribution 함수를 통해 발생시킨 random number이다.
-
-<img width="382" alt="스크린샷 2019-11-05 오후 4 20 30" src="https://user-images.githubusercontent.com/23691933/68186762-44022e80-ffe8-11e9-84c2-de1f16674fe7.png">
+  * 콘솔에 출력.
 
 * __주의 사항__
   * eigenvalue들, 그리고 그에 대응하는 eigenvector들을 descending order로 출력.
@@ -43,43 +40,175 @@ Programming Assignment7
 ---
 **[실행 결과]**
 
-[n=100]
+[1번]
 
-<img width="910" alt="스크린샷 2019-11-05 오후 3 59 57" src="https://user-images.githubusercontent.com/23691933/68186826-67c57480-ffe8-11e9-9553-cc587cbceca6.png">
+<img width="271" alt="스크린샷 2019-11-11 오후 12 50 41" src="https://user-images.githubusercontent.com/23691933/68559876-f5d6aa80-0481-11ea-90f1-30c3d56ef4f6.png">
 
-[n=1000]
+중략...
 
-<img width="1076" alt="스크린샷 2019-11-05 오후 3 56 03" src="https://user-images.githubusercontent.com/23691933/68186824-672cde00-ffe8-11e9-8e9e-cc666215534d.png">
 
-[n=10000]
+[11번]
 
-<img width="888" alt="스크린샷 2019-11-05 오후 4 03 03" src="https://user-images.githubusercontent.com/23691933/68186827-67c57480-ffe8-11e9-9f53-64bbcf020e4f.png">
-
-[n=100000]
-
-<img width="901" alt="스크린샷 2019-11-05 오후 4 05 13" src="https://user-images.githubusercontent.com/23691933/68186828-67c57480-ffe8-11e9-90f2-107d2798ee47.png">
+<img width="264" alt="스크린샷 2019-11-11 오후 12 50 50" src="https://user-images.githubusercontent.com/23691933/68559874-f53e1400-0481-11ea-9f4d-e2cd84be0ebd.png">
 
 
 **[결과에 대한 분석]**
 
-uniform distribution을 통해서 랜덤한 수를 발생시키면 전체 구간인 [-3, 2]에 고르게 분포한다.
+
+가우시안 함수를 통해서 먼저 랜덤 넘버를 발생시켜 symmetric한 매트릭스를 만들었다. (이전과제 참조)
 
 
-gaussian distribution을 통해서 랜덤한 수를 발생시키면 가운데 평균값을 기준으로 점점 분포가 줄어드는 모자 형태를 보였다.
+이후, 자코비 함수를 이용해서 eigenvalue와 그에 대응하는 eigenvector를 구한다.
 
 
-n이 100, 1000, 10000, 100000 순으로 중가할 때 마다 숫자 분포의 차이가 더욱 뚜렷하게 나타났다.
+eigsrt를 이용해서 eigenvalue와 eigenvector들을 descending order로 정렬시킨다
+
+
+결과에 대해 분석해봤을때, eigenvalue가 큰 순서부터 차례대로 출력되는 것을 볼 수 있다.
 
 
 **[전체 소스코드]**
 
 
-[Assignment6.c]
+[Assignment7.c]
 
 ```c
 #include <stdio.h>
-#include <time.h>
 #include <math.h>
+#include <time.h>
+#include <stddef.h>
+#include <stdlib.h>
+#define SIZE 11
+#define NR_END 1
+#define FREE_ARG char*
+#define ROTATE(a,i,j,k,l) g=a[i][j];h=a[k][l];a[i][j]=g-s*(h+g*tau);\
+	a[k][l]=h+s*(g-h*tau);
+
+void nrerror(char error_text[])
+/* Numerical Recipes standard error handler */
+{
+	printf("%s", error_text);
+	exit(1);
+}
+
+float *vector(long nl, long nh)
+/* allocate a float vector with subscript range v[nl..nh] */
+{
+	float *v;
+
+	v = (float *)malloc((size_t)((nh - nl + 1 + NR_END) * sizeof(float)));
+	if (!v) nrerror("allocation failure in vector()");
+	return v - nl + NR_END;
+}
+
+void free_vector(float *v, long nl, long nh)
+/* free a float vector allocated with vector() */
+{
+	free((FREE_ARG)(v + nl - NR_END));
+}
+
+void jacobi(float a[][SIZE + 1], int n, float d[], float v[][SIZE + 1], int *nrot)
+{
+	int j, iq, ip, i;
+	float tresh, theta, tau, t, sm, s, h, g, c, *b, *z;
+
+	b = vector(1, n);
+	z = vector(1, n);
+	for (ip = 1; ip <= n; ip++) {
+		for (iq = 1; iq <= n; iq++) v[ip][iq] = 0.0;
+		v[ip][ip] = 1.0;
+	}
+	for (ip = 1; ip <= n; ip++) {
+		b[ip] = d[ip] = a[ip][ip];
+		z[ip] = 0.0;
+	}
+	*nrot = 0;
+	for (i = 1; i <= 50; i++) {
+		sm = 0.0;
+		for (ip = 1; ip <= n - 1; ip++) {
+			for (iq = ip + 1; iq <= n; iq++)
+				sm += fabs(a[ip][iq]);
+		}
+		if (sm == 0.0) {
+			free_vector(z, 1, n);
+			free_vector(b, 1, n);
+			return;
+		}
+		if (i < 4)
+			tresh = 0.2*sm / (n*n);
+		else
+			tresh = 0.0;
+		for (ip = 1; ip <= n - 1; ip++) {
+			for (iq = ip + 1; iq <= n; iq++) {
+				g = 100.0*fabs(a[ip][iq]);
+				if (i > 4 && (float)(fabs(d[ip]) + g) == (float)fabs(d[ip])
+					&& (float)(fabs(d[iq]) + g) == (float)fabs(d[iq]))
+					a[ip][iq] = 0.0;
+				else if (fabs(a[ip][iq]) > tresh) {
+					h = d[iq] - d[ip];
+					if ((float)(fabs(h) + g) == (float)fabs(h))
+						t = (a[ip][iq]) / h;
+					else {
+						theta = 0.5*h / (a[ip][iq]);
+						t = 1.0 / (fabs(theta) + sqrt(1.0 + theta*theta));
+						if (theta < 0.0) t = -t;
+					}
+					c = 1.0 / sqrt(1 + t*t);
+					s = t*c;
+					tau = s / (1.0 + c);
+					h = t*a[ip][iq];
+					z[ip] -= h;
+					z[iq] += h;
+					d[ip] -= h;
+					d[iq] += h;
+					a[ip][iq] = 0.0;
+					for (j = 1; j <= ip - 1; j++) {
+						ROTATE(a, j, ip, j, iq)
+					}
+					for (j = ip + 1; j <= iq - 1; j++) {
+						ROTATE(a, ip, j, j, iq)
+					}
+					for (j = iq + 1; j <= n; j++) {
+						ROTATE(a, ip, j, iq, j)
+					}
+					for (j = 1; j <= n; j++) {
+						ROTATE(v, j, ip, j, iq)
+					}
+					++(*nrot);
+				}
+			}
+		}
+		for (ip = 1; ip <= n; ip++) {
+			b[ip] += z[ip];
+			d[ip] = b[ip];
+			z[ip] = 0.0;
+		}
+	}
+	nrerror("Too many iterations in routine jacobi");
+}
+#undef ROTATE
+
+void eigsrt(float d[], float v[][SIZE + 1], int n)
+{
+	int k, j, i;
+	float p;
+
+	for (i = 1; i<n; i++) {
+		p = d[k = i];
+		for (j = i + 1; j <= n; j++)
+			if (d[j] >= p) p = d[k = j];
+		if (k != i) {
+			d[k] = d[i];
+			d[i] = p;
+			for (j = 1; j <= n; j++) {
+				p = v[j][i];
+				v[j][i] = v[j][k];
+				v[j][k] = p;
+			}
+		}
+	}
+}
+
 #define IA 16807
 #define IM 2147483647
 #define AM (1.0/IM)
@@ -89,16 +218,13 @@ n이 100, 1000, 10000, 100000 순으로 중가할 때 마다 숫자 분포의 �
 #define NDIV (1+(IM-1)/NTAB)
 #define EPS 1.2e-7
 #define RNMX (1.0-EPS)
-
-// uniform distribution
-float uniform(long *idum)
+float ran1(long *idum)
 {
 	int j;
 	long k;
 	static long iy = 0;
 	static long iv[NTAB];
 	float temp;
-
 	if (*idum <= 0 || !iy) {
 		if (-(*idum) < 1) *idum = 1;
 		else *idum = -(*idum);
@@ -128,19 +254,16 @@ float uniform(long *idum)
 #undef NDIV
 #undef EPS
 #undef RNMX
-
-// gaussian distribution
 float gasdev(long *idum)
 {
 	static int iset = 0;
 	static float gset;
 	float fac, rsq, v1, v2;
-
 	if (*idum < 0) iset = 0;
 	if (iset == 0) {
 		do {
-			v1 = 2.0*uniform(idum) - 1.0;
-			v2 = 2.0*uniform(idum) - 1.0;
+			v1 = 2.0*ran1(idum) - 1.0;
+			v2 = 2.0*ran1(idum) - 1.0;
 			rsq = v1*v1 + v2*v2;
 		} while (rsq >= 1.0 || rsq == 0.0);
 		fac = sqrt(-2.0*log(rsq) / rsq);
@@ -155,31 +278,31 @@ float gasdev(long *idum)
 }
 
 int main(void) {
-	int i, GEN;
-	scanf("%d", &GEN);
+	int i, j;
+	float m[SIZE + 1][SIZE + 1];
+	float v[SIZE + 1][SIZE + 1];
+	int nrot;
+	float eigen[SIZE + 1];
+    float arr[SIZE+1];
 	long t = -(long)time(NULL);
-	FILE* fd = fopen("result.txt", "w");
-    // uniform distribution을 이용한 랜덤넘버
-	for (i = 0; i < GEN; i++) {
-		fprintf(fd, "%f\n", uniform(&t) * 5.0f - 3.0f);
-	}
-	fclose(fd);
-	fd = fopen("gaussian.txt", "w");
-    // gaussian distribution을 이용한 랜덤넘버
-	for (i = 0; i < GEN; i++) {
-        // 3s초과 -> 4.5f로 취급
-        if (1.5f * gasdev(&t) + 0.5f > 1.5f*3){
-            fprintf(fd, "%f\n", 4.5f);
-        }
-        // 3s이하 -> -4.5f로 취급
-        else if (1.5f * gasdev(&t) + 0.5f < -1.5f*3){
-            fprintf(fd, "%f\n", -4.5f);
-        }
-        else{
-            fprintf(fd, "%f\n", 1.5f * gasdev(&t) + 0.5f);
+    // 랜덤 넘버 매트릭스 만들기 (symmetric)
+	for (i = 1; i <= SIZE; i++) for (j = i; j <= SIZE; j++) m[i][j] = m[j][i] = gasdev(&t);
+    
+    // jacobi funciton
+	jacobi(m, SIZE, eigen, v, &nrot);
+    
+    // 소팅하기.
+	eigsrt(eigen, v, SIZE);
+    
+    // 출력.
+	for (i = 1; i <= SIZE; i++) {
+        printf("-------------%d------------\n",i);
+		printf("eigenvalue: \n%f\n", eigen[i]);
+        printf("eigenvector in the descending order:\n");
+        for (j = 1; j <= SIZE; j++) {
+            printf("%f\n", v[j][i]);
         }
 	}
-	fclose(fd);
 	return 0;
 }
 ```
