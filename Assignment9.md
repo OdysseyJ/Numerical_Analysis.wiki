@@ -70,7 +70,8 @@ Programming Assignment9
 
 <img width="252" alt="스크린샷 2019-11-30 오후 2 57 30" src="https://user-images.githubusercontent.com/23691933/69896958-7b19f480-1388-11ea-81fb-948f8d08ea23.png">
 
- * 주어진 fitdata는, fitting 전의 데이터 (x,y), 그리고 fitting 후의 데이터 (x프라임,y프라임)로 나눌 수 있습니다.
+ * 주어진 fitdata는, fitting 전의 데이터 (x,y), 그리고 fitting 후의 데이터 (x프라임) (y프라임)로 나눌 수 있습니다. x,y는 fitting전의 좌표값이며, fitting후에 나오는 x프라임과 y프라임은 각각 독립된 결과값입니다. 따라서 주어진 결과 a1, a2, a3 // a4, a5, a6는 서로 독립적인 값입니다.
+ * 따라서 우리는 J^T * J * (x,y) = J(x프라임)과, J^T * J * (x,y) = J(y프라임)값을 각각 독립적으로 계산하면 됩니다.
 
 
 [데이터 fitting 방식]
