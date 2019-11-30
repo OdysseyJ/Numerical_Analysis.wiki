@@ -318,9 +318,9 @@ void lubksb(double a[][4], int n, int *indx, double b[])
 	}
 ```
 
-<img width="286" alt="스크린샷 2019-11-30 오후 2 57 25" src="https://user-images.githubusercontent.com/23691933/69897243-6e979b00-138c-11ea-9502-51338a35120c.png">
+<img width="281" alt="스크린샷 2019-11-30 오후 2 57 14" src="https://user-images.githubusercontent.com/23691933/69896960-7ce3b800-1388-11ea-92f2-6887134f1399.png">
 
-해당 식에 대한 코드입니다.
+해당 식에 대한 우항을 만드는 코드입니다.
 
 [Line71]
 ```c
@@ -337,4 +337,8 @@ void lubksb(double a[][4], int n, int *indx, double b[])
     }
 ```
 
+<img width="281" alt="스크린샷 2019-11-30 오후 2 57 14" src="https://user-images.githubusercontent.com/23691933/69896960-7ce3b800-1388-11ea-92f2-6887134f1399.png">
+
+
+해당 식에서 좌항을 만드는 코드입니다.
 Ax=b의 꼴로 만들어서, backsubstitution을 이용해 답을 구합니다. sol에 답이 설정되어 있으므로 이를 출력합니다.
