@@ -320,7 +320,7 @@ void lubksb(double a[][4], int n, int *indx, double b[])
 
 <img width="286" alt="스크린샷 2019-11-30 오후 2 57 25" src="https://user-images.githubusercontent.com/23691933/69897243-6e979b00-138c-11ea-9502-51338a35120c.png">
 
-해당 식에서의 우항을 만들어냅니다. (a1x + a2y + a3)
+해당 식에 대한 코드입니다.
 
 [Line71]
 ```c
